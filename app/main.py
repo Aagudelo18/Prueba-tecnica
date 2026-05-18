@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.database import close_client, init_indexes
-from app.routers import leads, stats
+from app.routers import ai, leads, stats
 
 
 @asynccontextmanager
@@ -15,13 +15,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="CRM Leads API",
-    description="API REST de gestión de leads con FastAPI y MongoDB.",
-    version="0.1.0",
+    description="API REST de gestión de leads con FastAPI, MongoDB y resumen ejecutivo con IA.",
+    version="1.0.0",
     lifespan=lifespan,
 )
 
 app.include_router(leads.router)
 app.include_router(stats.router)
+app.include_router(ai.router)
 
 
 @app.get("/", tags=["health"])

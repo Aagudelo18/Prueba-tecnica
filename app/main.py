@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.database import close_client, init_indexes
-from app.routers import leads
+from app.routers import leads, stats
 
 
 @asynccontextmanager
@@ -21,6 +21,7 @@ app = FastAPI(
 )
 
 app.include_router(leads.router)
+app.include_router(stats.router)
 
 
 @app.get("/", tags=["health"])
